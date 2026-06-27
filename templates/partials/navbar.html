@@ -1,0 +1,29 @@
+<header class="site-header" id="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+        <a href="#home" class="navbar-brand">
+            <span class="brand-mark" aria-hidden="true">{% if profile %}{{ profile.initial }}{% else %}P{% endif %}</span>
+            <span class="brand-text">{{ owner_name }}</span>
+        </a>
+
+        <button class="navbar-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+            <span class="toggle-bar"></span>
+            <span class="toggle-bar"></span>
+            <span class="toggle-bar"></span>
+        </button>
+
+        <div class="navbar-menu" id="navbar-menu">
+            <ul class="navbar-links">
+                {% for section_id, num, label in nav_items %}
+                <li>
+                    <a href="#{{ section_id }}" class="nav-link">
+                        <span class="nav-num">{{ num }}</span> {{ label }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+            {% if profile.email %}
+            <a href="mailto:{{ profile.email }}" class="navbar-cta">Contact Me</a>
+            {% endif %}
+        </div>
+    </nav>
+</header>
